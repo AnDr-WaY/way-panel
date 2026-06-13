@@ -249,7 +249,9 @@ body {
   display: flex; align-items: center; gap: 9px;
   font-weight: 700; font-size: 13px; letter-spacing: -0.005em;
 }
-.widget-title .wi { width: 15px; height: 15px; color: var(--accent); flex: none; }
+.widget-title .wi { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.widget--zai .wi { color: #2d2d2d; }
+[data-theme="dark"] .widget--zai .wi { color: #e8eaed; }
 .widget-sub { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--text-muted); }
 .widget-date {
   font-family: var(--font-mono); font-size: var(--fs-mono); font-weight: 400;
@@ -270,6 +272,7 @@ body {
 .head-btn svg { width: 15px; height: 15px; display: block; }
 .widget--cal .head-btn:hover { color: var(--cal); }
 .widget--todo .head-btn:hover { color: var(--todo); }
+.widget--zai .head-btn:hover { color: var(--zai); }
 .head-btn[data-on="true"] { color: var(--cal); background: color-mix(in srgb, var(--cal) 14%, transparent); }
 .widget-body { flex: 1; overflow-y: auto; min-height: 0; }
 

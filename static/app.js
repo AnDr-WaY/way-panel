@@ -24,6 +24,7 @@ function mdLinks(s) {
 }
 
 const EXT_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>`;
+const REFRESH_SVG = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
 
 /* Owner identity for the avatar (overridable via ?name=First+Last). */
 const OWNER = (() => {
@@ -678,6 +679,13 @@ async function init() {
   if (calOpen) calOpen.innerHTML = EXT_SVG;
   const todoistBtn = document.querySelector(".widget--todo .head-btn");
   if (todoistBtn) todoistBtn.innerHTML = EXT_SVG;
+  const zaiBtn = $("zai-open");
+  if (zaiBtn) zaiBtn.innerHTML = EXT_SVG;
+  const zaiRefresh = $("zai-refresh");
+  if (zaiRefresh) {
+    zaiRefresh.innerHTML = REFRESH_SVG;
+    zaiRefresh.addEventListener("click", load);
+  }
   $("cal-backdrop").addEventListener("click", () => setCalFull(false));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isCalFull()) setCalFull(false);

@@ -1,19 +1,49 @@
-# Secrets & credentials
-credentials/*.json
+# ── Secrets & credentials (NEVER commit) ──────────────────────────────
+# Environment files
 .env
 .env.*
+*.env
+**/.env
+**/.env.*
+
+# Google service-account keys & any private keys / certs
+credentials/*.json
+credentials/*.p12
+credentials/*.pem
+credentials/*.key
+**/service-account*.json
+**/*service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Keep the empty credentials folder
+!credentials/
 !credentials/.gitkeep
 
-# Python
+# ── Python ────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 venv/
 .venv/
+env/
 
-# Editor / OS
+# ── Editor / OS ───────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
+*.swp
+*.swo
+
+# ── Project artifacts ─────────────────────────────────────────────────
+*.log
