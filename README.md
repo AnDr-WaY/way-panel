@@ -205,7 +205,6 @@ Personal-use project. The source is open and **freely forkable** — adapt it fo
 your own setup. No warranty; provided as-is. If you fork it, a nod back is
 appreciated but not required.
 
----
 
 ---
 
