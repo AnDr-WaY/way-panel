@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="cozy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>WaY Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar" id="avatar" aria-hidden="true">
+          <span class="avatar-init" id="avatar-init">AW</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">WaY Panel</span>
+          <span class="brand-sub" id="brand-sub">·</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="status">
+          <span id="refresh-dot" class="refresh-dot" title="refresh status"></span>
+          <span id="updated" class="updated">connecting…</span>
+        </div>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <span id="clock" class="clock" aria-label="current time">--:--:--</span>
+        <button id="density-toggle" type="button" class="tb-btn" title="Density: cozy" aria-label="Toggle density"></button>
+        <button id="theme-toggle" type="button" class="tb-btn" title="Theme: auto" aria-label="Toggle theme"></button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="widget widget--cal" aria-label="Calendar">
+        <header class="widget-head">
+          <div class="widget-title">
+            <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+            Calendar
+            <span class="widget-date" id="cal-date"></span>
+          </div>
+          <div class="widget-actions">
+            <span class="widget-sub" id="cal-count"></span>
+            <a id="cal-open" class="head-btn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" title="Открыть Google Календарь" aria-label="Открыть Google Календарь"></a>
+            <button id="cal-expand" type="button" class="head-btn" title="Развернуть календарь" aria-label="Развернуть календарь"></button>
+          </div>
+        </header>
+        <div class="widget-body" id="calendar-body"></div>
+      </section>
+
+      <div class="side-col">
+        <section class="widget widget--todo" aria-label="Tasks">
+          <header class="widget-head">
+            <div class="widget-title">
+              <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 6 8.5l3.5-3.5"/><path d="M4 14l2 2 3.5-3.5"/><circle cx="5.2" cy="19" r="1"/><path d="M12.5 7.2h8M12.5 14.5h8M12.5 19h5"/></svg>
+              Tasks
+            </div>
+            <div class="widget-actions">
+              <span class="widget-sub" id="todo-count"></span>
+              <a class="head-btn" href="https://app.todoist.com/app/today" target="_blank" rel="noopener noreferrer" title="Открыть Todoist" aria-label="Открыть Todoist"></a>
+            </div>
+          </header>
+          <div class="widget-body" id="todoist-body"></div>
+        </section>
+
+        <section class="widget widget--zai" aria-label="Z.AI quota">
+          <header class="widget-head">
+            <div class="widget-title">
+              <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15a8 8 0 0 1 15 0"/><path d="M12 15l4-3.2"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
+              Z.AI usage
+            </div>
+            <div class="widget-sub" id="zai-plan"></div>
+          </header>
+          <div id="zai-peak" class="peak-status" aria-live="polite"></div>
+          <div class="widget-body" id="zai-body"></div>
+        </section>
+      </div>
+    </main>
+    <div id="cal-backdrop" class="cal-backdrop" hidden></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
