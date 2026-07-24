@@ -67,9 +67,10 @@ GOOGLE_SA_KEY = os.environ.get(
 
 ZAI_API_KEY = os.environ.get("ZAI_API_KEY", "").strip()
 ZAI_PLAN = os.environ.get("ZAI_PLAN", "").strip()
-# The Z.AI response carries a weekly limit only on some plans; show it by
-# default when present. Disable with ZAI_SHOW_WEEKLY=false.
 ZAI_SHOW_WEEKLY = _bool_env("ZAI_SHOW_WEEKLY", True)
+
+OC_GO_WORKSPACE_ID = os.environ.get("OC_GO_WORKSPACE_ID", "").strip()
+OC_GO_AUTH_COOKIE = os.environ.get("OC_GO_AUTH_COOKIE", "").strip()
 
 REFRESH_INTERVAL = _int_env("REFRESH_INTERVAL", 60, minimum=15)
 PORT = _int_env("PORT", 8492)
@@ -80,3 +81,4 @@ CALENDAR_SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
 
 TODOIST_API = "https://api.todoist.com/api/v1"
 ZAI_QUOTA_URL = "https://api.z.ai/api/monitor/usage/quota/limit"
+OC_GO_DASHBOARD = "https://opencode.ai/workspace/{}/go"

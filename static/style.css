@@ -228,6 +228,7 @@ body {
 }
 .widget--todo { animation-delay: 0.06s; }
 .widget--zai { animation-delay: 0.12s; }
+.widget--go { animation-delay: 0.18s; }
 .widget::before {
   content: "";
   position: absolute; top: 0; left: 0; right: 0; height: 2px;
@@ -237,6 +238,7 @@ body {
 .widget--cal { --accent: var(--cal); }
 .widget--todo { --accent: var(--todo); }
 .widget--zai { --accent: var(--zai); }
+.widget--go { --accent: var(--ok); }
 
 .widget-head {
   display: flex; align-items: center; justify-content: space-between;

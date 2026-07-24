@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 import config
-from sources import calendar, todoist, zai_quota
+from sources import calendar, todoist, zai_quota, opencode_go
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("bay-panel")
@@ -26,13 +26,14 @@ async def refresh() -> None:
     async with REFRESH_LOCK:
         STATE["refreshing"] = True
         try:
-            todoist_data, calendar_data, zai_data = await asyncio.gather(
-                todoist.fetch(), calendar.fetch(), zai_quota.fetch()
+            todoist_data, calendar_data, zai_data, go_data = await asyncio.gather(
+                todoist.fetch(), calendar.fetch(), zai_quota.fetch(), opencode_go.fetch()
             )
             STATE["data"] = {
                 "calendar": calendar_data,
                 "todoist": todoist_data,
                 "zai_quota": zai_data,
+                "opencode_go": go_data,
             }
             STATE["updated_at"] = datetime.now(timezone.utc).isoformat()
             log.info("refresh complete")

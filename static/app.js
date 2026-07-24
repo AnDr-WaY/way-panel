@@ -606,6 +606,19 @@ function isCalFull() {
   return document.body.classList.contains("cal-fullscreen");
 }
 
+/* ---------------- opencode go ---------------- */
+function renderGo(data) {
+  const body = $("go-body");
+  if (!data) { body.innerHTML = skeleton(3); return; }
+  if (!data.ok) { body.innerHTML = unavailable(data.error); return; }
+
+  const limits = data.limits || [];
+  if (!limits.length) { body.innerHTML = empty("No usage data"); return; }
+
+  body.innerHTML = `<div class="quota">${limits.map(quotaRow).join("")}</div>`;
+  updateResetCds();
+}
+
 /* ---------------- orchestration ---------------- */
 let lastData = null;
 let lastMinute = -1;
@@ -616,6 +629,7 @@ function renderAll(data) {
   renderCalendar(data?.calendar);
   renderTodoist(data?.todoist);
   renderZai(data?.zai_quota);
+  renderGo(data?.opencode_go);
 }
 
 function setDot(state) {
@@ -686,6 +700,8 @@ async function init() {
     zaiRefresh.innerHTML = REFRESH_SVG;
     zaiRefresh.addEventListener("click", load);
   }
+  const goBtn = $("go-open");
+  if (goBtn) goBtn.innerHTML = EXT_SVG;
   $("cal-backdrop").addEventListener("click", () => setCalFull(false));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isCalFull()) setCalFull(false);
