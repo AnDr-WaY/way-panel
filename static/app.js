@@ -615,7 +615,7 @@ function renderGo(data) {
   const limits = data.limits || [];
   if (!limits.length) { body.innerHTML = empty("No usage data"); return; }
 
-  body.innerHTML = `<div class="quota">${limits.map(quotaRow).join("")}</div>`;
+  body.innerHTML = `<div class="quota">${limits.map((m) => quotaRow({ ...m, remaining: null })).join("")}</div>`;
   updateResetCds();
 }
 

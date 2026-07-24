@@ -112,7 +112,6 @@ def normalize(windows: dict[str, dict]) -> dict:
         limits.append({
             "label": _HTML_LABEL_MAP.get(key, key),
             "pct": pct,
-            "remaining": 100 - pct,
             "reset_at": reset_at,
         })
     return {"limits": limits}
