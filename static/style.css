@@ -238,7 +238,7 @@ body {
 .widget--cal { --accent: var(--cal); }
 .widget--todo { --accent: var(--todo); }
 .widget--zai { --accent: var(--zai); }
-.widget--go { --accent: var(--ok); }
+.widget--go { --accent: var(--text-muted); }
 
 .widget-head {
   display: flex; align-items: center; justify-content: space-between;
