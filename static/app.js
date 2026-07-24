@@ -533,6 +533,17 @@ function resolvedTheme() {
   return pref === "auto" ? autoKyivTheme() : pref;
 }
 
+function goIconSrc() {
+  return resolvedTheme() === "dark"
+    ? "static/opencode-go-icon-dark.png"
+    : "static/opencode-go-icon-light.png";
+}
+
+function updateGoIcon() {
+  const img = document.querySelector(".widget--go .wi");
+  if (img) img.src = goIconSrc();
+}
+
 function updateThemeIcon() {
   const btn = $("theme-toggle");
   if (!btn) return;
@@ -540,6 +551,7 @@ function updateThemeIcon() {
   btn.dataset.state = pref;
   btn.innerHTML = THEME_ICONS[pref] || THEME_ICONS.auto;
   btn.title = `Theme: ${pref} (resolved: ${resolvedTheme()})`;
+  updateGoIcon();
 }
 
 function applyTheme() {
@@ -702,6 +714,7 @@ async function init() {
   }
   const goBtn = $("go-open");
   if (goBtn) goBtn.innerHTML = EXT_SVG;
+  updateGoIcon();
   $("cal-backdrop").addEventListener("click", () => setCalFull(false));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isCalFull()) setCalFull(false);
